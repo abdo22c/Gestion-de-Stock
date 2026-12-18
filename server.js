@@ -256,4 +256,8 @@ app.use((err, req, res, next) => {
     });
 });
 const port = Number(process.env.PORT || 3000);
-app.listen(port, "127.0.0.1", () => console.log("Gestion de Stock sur http://127.0.0.1:" + port));
+const server = app.listen(port, "127.0.0.1", () => {
+  const actualPort = server.address().port;
+  if (process.send) process.send(actualPort);
+  else console.log("Gestion de Stock sur http://127.0.0.1:" + actualPort);
+});
